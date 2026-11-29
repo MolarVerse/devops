@@ -10,6 +10,7 @@ import copy
 import typing
 
 from devops.config.base import ConfigError
+from devops.cpp.ast.checks.consistent_getter_prefix import ConsistentGetterPrefix
 from devops.cpp.ast.checks.enforce_class_member_order import EnforceClassMemberOrder
 from devops.cpp.ast.checks.enforce_cpp_only_include import EnforceCppOnlyInclude
 from devops.cpp.ast.checks.enforce_member_function_leading_underscore import (
@@ -42,7 +43,11 @@ from devops.cpp.ast.checks.no_in_class_member_definition import (
 )
 from devops.cpp.ast.checks.no_maybe_unused_param import NoMaybeUnusedParam
 from devops.cpp.ast.checks.no_new_in_gtest_setup import NoNewInGtestSetup
+from devops.cpp.ast.checks.no_plain_double_quantity import NoPlainDoubleQuantity
+from devops.cpp.ast.checks.no_single_use_constexpr import NoSingleUseConstexpr
 from devops.cpp.ast.checks.no_throw_paren import NoThrowParen
+from devops.cpp.ast.checks.no_trivial_type_alias import NoTrivialTypeAlias
+from devops.cpp.ast.checks.no_unit_alias import NoUnitAlias
 from devops.cpp.ast.checks.no_void_pointer_param import NoVoidPointerParam
 from devops.cpp.ast.checks.prefer_mstd_copy_move_macros import PreferMstdCopyMoveMacros
 
@@ -54,6 +59,7 @@ if typing.TYPE_CHECKING:
 # Each check's `.id` is the identifier used in CppConfig.ast_check_enabled_ids
 # / ast_check_disabled_ids to turn it on or off from the input file.
 ALL_CHECKS: list[Check] = [
+    ConsistentGetterPrefix(),
     EnforceClassMemberOrder(),
     EnforceCppOnlyInclude(),
     EnforceMemberFunctionLeadingUnderscore(),
@@ -76,7 +82,11 @@ ALL_CHECKS: list[Check] = [
     NoInClassMemberDefinition(),
     NoMaybeUnusedParam(),
     NoNewInGtestSetup(),
+    NoPlainDoubleQuantity(),
+    NoSingleUseConstexpr(),
     NoThrowParen(),
+    NoTrivialTypeAlias(),
+    NoUnitAlias(),
     NoVoidPointerParam(),
     PreferMstdCopyMoveMacros(),
 ]
