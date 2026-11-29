@@ -1,0 +1,1 @@
+- Fix AST checks crashing with `ValueError: Unknown template argument kind N` when the native libclang returns a cursor kind (e.g. `CXXParenListInitExpr`) that the installed `clang` Python bindings do not know; such cursors are now walked and ignored
