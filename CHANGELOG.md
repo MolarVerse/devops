@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 ## Next Release
 
 <!-- insertion marker -->
+## [1.4.0](https://github.com/MolarVerse/devops/releases/tag/1.4.0) - 2026-11-29
+
+### Features
+
+- Add `consistentGetterPrefix` AST check flagging a class whose getters (const, parameterless, non-void methods) mix `getX()` and plain `x()` names; predicate and verb names (`isX`, `hasX`, `clone`, `calculateX`, ...), `size`/`empty`/`begin`/`end`, operators and overrides are exempt, and `exempt_names`/`exempt_prefixes` add more (Fixes #231)
+- Add the `devops_changelog` command with the changelog fragment steps from PQ and PQAnalysis: `check-pr`, `check-release`, `stamp` and `notes`; set the fragment folder, audiences, categories and skip label in the new `[changelog]` config table (#192)
+- Add `noPlainDoubleQuantity` AST check flagging data members of type `double`/`float` (also via aliases, arrays and containers such as `std::vector<double>` or `Vector3D<double>`) whose name matches a physical quantity pattern like `energy` or `force`; set `name_patterns`, `allowed_names` and `container_templates` in its config table (Fixes #230)
+- Add `noSingleUseConstexpr` AST check flagging namespace-scope `constexpr` variables (global, named or anonymous namespace) of a `.cpp` file that are used at most `max_uses` (default 1) times in that file; variables in headers are skipped since other files may use them (Fixes #229)
+- Add `noTrivialTypeAlias` AST check flagging non-template `using X = T;` and `typedef T X;` whose target is only builtin or `std` types (e.g. `using Shape = std::vector<std::size_t>;`); aliases naming a project type or a template parameter, alias templates and names in `allowed_names` are not flagged (Fixes #227)
+- Add `noUnitAlias` AST check flagging `const`/`constexpr` variables that only give a unit a new name, e.g. `constexpr auto ASE_FORCE = eV / angstrom;`; unit types come from `unit_namespaces` (default `mp_units`, `mstd::units`), quantities such as `9.0 * angstrom` are allowed (Fixes #228)
+
+### Bug Fixes
+
+- Fix AST checks crashing with `ValueError: Unknown template argument kind N` when the native libclang returns a cursor kind (e.g. `CXXParenListInitExpr`) that the installed `clang` Python bindings do not know; such cursors are now walked and ignored
+
+### CI
+
+- Use changelog fragments in this repository too: pull requests add `changes/<category>.<slug>.md` instead of editing `CHANGELOG.md`, CI runs `devops_changelog check-pr` and the release runs `devops_changelog stamp`, so parallel pull requests no longer conflict on the changelog (Fixes #237)
+
 ## [1.3.0](https://github.com/MolarVerse/devops/releases/tag/1.3.0) - 2026-11-22
 
 ### Features
@@ -465,42 +484,3 @@ All notable changes to this project will be documented in this file.
 - Add automatic release CI for PRs to main (either via title or via hotfix/ branch)
 - Add overnight CI runs for pytest and ruff CIs
 - Add test coverage to pytest CI
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
