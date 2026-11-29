@@ -33,13 +33,11 @@ def _register_unknown_cursor_kinds() -> None:
     cares about such nodes. Fill every gap with a placeholder kind so those
     cursors can be walked and simply never match a check.
     """
-    known = clang.CursorKind._kinds
+    known = {kind.value for kind in clang.CursorKind.get_all_kinds()}
     for value in range(_MAX_CURSOR_KIND_ID + 1):
-        if value < len(known) and known[value] is not None:
+        if value in known:
             continue
-        kind = clang.CursorKind(value)
-        setattr(clang.CursorKind, f"UNKNOWN_KIND_{value}", kind)
-        known = clang.CursorKind._kinds
+        setattr(clang.CursorKind, f"UNKNOWN_KIND_{value}", clang.CursorKind(value))
 
 
 @functools.cache
