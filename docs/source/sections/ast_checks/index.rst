@@ -164,6 +164,10 @@ Available checks
      - A ``double``/``float`` data member (or container of them) named like
        a physical quantity, e.g. ``double potentialEnergy``.
      - Optional (``name_patterns``, ``allowed_names``, ``container_templates``)
+   * - :doc:`noSingleUseConstexpr <no_single_use_constexpr>`
+     - A namespace-scope ``constexpr`` variable in a source file used at
+       most ``max_uses`` times in that file.
+     - Optional (``max_uses``)
    * - :doc:`consistentGetterPrefix <consistent_getter_prefix>`
      - A class with both ``getX()`` and plain ``x()`` getters.
      - Optional (``exempt_names``, ``exempt_prefixes``)
@@ -200,4 +204,5 @@ Available checks
    no_trivial_type_alias
    no_unit_alias
    no_plain_double_quantity
+   no_single_use_constexpr
    consistent_getter_prefix
