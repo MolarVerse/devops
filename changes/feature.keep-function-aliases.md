@@ -1,0 +1,1 @@
+- `noTrivialTypeAlias` no longer flags aliases of callables: function types, function and member function pointers, `std::function`, `std::move_only_function`, `std::copyable_function` and `std::function_ref`

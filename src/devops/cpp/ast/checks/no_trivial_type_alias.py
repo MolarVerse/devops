@@ -12,10 +12,13 @@ from
   ``std::vector<...>``, ...), with every template argument again trivial,
 - the C standard typedefs ``size_t``, ``ptrdiff_t``, ``intN_t``,
   ``uintN_t``, ``intptr_t``, ... from a system header,
-- pointers, references, arrays and function types of the above.
+- pointers, references and arrays of the above.
 
 Not flagged:
 
+- callables: function types, function and member function pointers and
+  ``std::function``, ``std::move_only_function``, ``std::copyable_function``
+  and ``std::function_ref`` (resolved through the canonical type),
 - alias templates (``template <typename T> using Vec = std::vector<T>;``),
 - aliases whose target names a project type, another alias or a template
   parameter anywhere (``std::vector<Atom>``, ``std::vector<T>``, ``Shape``),
@@ -123,6 +126,14 @@ _PROTOCOL_NAMES = frozenset(
     )
 )
 
+_FUNCTION_KINDS = frozenset(
+    (clang.TypeKind.FUNCTIONPROTO, clang.TypeKind.FUNCTIONNOPROTO)
+)
+
+_CALLABLE_STD_NAMES = frozenset(
+    ("function", "move_only_function", "copyable_function", "function_ref")
+)
+
 _DECLARED_KINDS = frozenset(
     (
         clang.TypeKind.TYPEDEF,
@@ -165,6 +176,17 @@ def _is_c_typedef(decl: clang.Cursor) -> bool:
         and decl.location.is_in_system_header
         and _C_TYPEDEF.fullmatch(decl.spelling) is not None
     )
+
+
+def _is_callable(ty: clang.Type) -> bool:
+    """Return whether `ty` is a function, function pointer or std function wrapper."""
+    canonical = ty.get_canonical()
+    if canonical.kind in _WRAPPER_KINDS | {clang.TypeKind.MEMBERPOINTER}:
+        canonical = canonical.get_pointee().get_canonical()
+    if canonical.kind in _FUNCTION_KINDS:
+        return True
+    decl = canonical.get_declaration()
+    return decl.spelling in _CALLABLE_STD_NAMES and _in_std(decl)
 
 
 def _template_args_trivial(ty: clang.Type, depth: int) -> bool:
@@ -371,7 +393,8 @@ class NoTrivialTypeAlias(Check):
             and parent.kind in _CLASS_KINDS
         ):
             return False
-        return _is_trivial(cursor.underlying_typedef_type)
+        target = cursor.underlying_typedef_type
+        return _is_trivial(target) and not _is_callable(target)
 
     def finalize(self, filename: str) -> list[Diagnostic]:
         """Emit diagnostics for buffered aliases not named by a macro.
