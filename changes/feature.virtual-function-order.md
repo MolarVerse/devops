@@ -1,0 +1,1 @@
+- Add `virtualFunctionOrder` AST check enforcing pure virtual, then virtual, then normal member function order per access level.
