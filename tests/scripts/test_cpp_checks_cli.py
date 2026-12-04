@@ -148,3 +148,18 @@ class TestCppChecksCLI:
 
         clean_output = re.sub(r"\x1b\[[0-9;]*m", "", result.stdout)
         assert "license-header" in clean_output.lower()
+
+
+class TestCppChecksVersionFlag:
+    """Tests for the --version flag."""
+
+    def test_version_flag_prints_version_and_exits(self) -> None:
+        """Test that --version prints the version without running checks."""
+        from devops.__version__ import __version__  # noqa: PLC0415
+
+        with patch("devops.scripts.cpp_checks.run_cpp_checks") as mock_run:
+            result = runner.invoke(app, ["--version"])
+
+        assert result.exit_code == 0
+        assert result.stdout.strip() == __version__
+        mock_run.assert_not_called()

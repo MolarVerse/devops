@@ -7,12 +7,32 @@ from pathlib import Path
 import typer
 
 from devops import __GLOBAL_CONFIG__
+from devops.__version__ import __version__
 from devops.cpp import build_cpp_rules, run_cpp_checks
 from devops.cpp.state import DEFAULT_STATE_FILE
 from devops.files import GitRefError
 from devops.utils import mstd_print
 
 app = typer.Typer(help="C++ code quality checks.")
+
+
+def _version_callback(value: bool) -> None:
+    """Print the package version and exit when ``--version`` is given.
+
+    Parameters
+    ----------
+    value: bool
+        Whether the ``--version`` flag was passed.
+
+    Raises
+    ------
+    typer.Exit
+        After printing the version.
+
+    """
+    if value:
+        typer.echo(__version__)
+        raise typer.Exit
 
 
 @app.command()
@@ -75,6 +95,13 @@ def cpp_checks(  # noqa: PLR0913 - each param is an independent CLI flag
             "exact first failing file."
         ),
     ),
+    version: bool = typer.Option(  # noqa: ARG001
+        False,
+        "--version",
+        callback=_version_callback,
+        is_eager=True,
+        help="Show the devops version and exit.",
+    ),
 ) -> None:
     """Run C++ code quality checks.
 
@@ -102,6 +129,8 @@ def cpp_checks(  # noqa: PLR0913 - each param is an independent CLI flag
     jobs: int | None
         Number of files to check concurrently.  When omitted, falls back to
         ``parallel_jobs`` in the [cpp] TOML section (default 1, serial).
+    version: bool
+        Print the devops version and exit.
 
     """
     if license_header is None:
