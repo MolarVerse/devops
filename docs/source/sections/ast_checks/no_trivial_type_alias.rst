@@ -25,11 +25,15 @@ written in the source, is built only from
   ``max_align_t``, ``intN_t``/``uintN_t`` (also the ``_least``/``_fast``
   variants), ``intmax_t``/``uintmax_t`` and ``intptr_t``/``uintptr_t``
   declared at global scope in a system header,
-- pointers, references, arrays and function types of the above
-  (``const double *``, ``std::function<void(int)>``).
+- pointers, references and arrays of the above (``const double *``,
+  ``char[16]``).
 
 Never flagged:
 
+- callables, resolved through the canonical type: function types, function
+  pointers and references, member function pointers, ``std::function``,
+  ``std::move_only_function``, ``std::copyable_function`` and
+  ``std::function_ref`` (``using Task = std::move_only_function<void()>;``),
 - alias templates (``template <typename T> using ...``),
 - aliases whose target names a project type, a project alias or a template
   parameter anywhere, e.g. ``std::vector<Atom>``, ``std::unique_ptr<Atom>``,

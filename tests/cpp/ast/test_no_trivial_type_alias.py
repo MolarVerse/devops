@@ -30,6 +30,9 @@ _STD = (
     "template <typename T, size_t N> struct array {};\n"
     "template <typename K, typename V> class map {};\n"
     "template <typename F> class function {};\n"
+    "template <typename F> class move_only_function {};\n"
+    "template <typename F> class copyable_function {};\n"
+    "template <typename F> class function_ref {};\n"
     "template <typename T> class unique_ptr {};\n"
     "}\n"
     "struct Atom {};\n"
@@ -65,11 +68,10 @@ def _run(
         "using Vec3 = std::array<double, 3>;",
         "using Table = std::map<int, std::string>;",
         "using Grid = std::vector<std::vector<double>>;",
-        "using Cb = std::function<void(int)>;",
-        "using Cb = void (*)(double);",
         "using Ptr = const double *;",
         "using Buf = char[16];",
         "using Owner = std::unique_ptr<int>;",
+        "using Cbs = std::vector<void (*)(int)>;",
         "namespace pq { using Shape = std::vector<std::size_t>; }",
         "struct S { using Shape = std::vector<std::size_t>; };",
         "using value_type = double;",
@@ -104,6 +106,18 @@ def test_flagged(tmp_path: Path, code: str) -> None:
         "using Cb = std::function<void(const Atom &)>;",
         "using Cb = void (*)(Atom *);",
         "using M = int Atom::*;",
+        "using Fn = void(int);",
+        "using Cb = void (*)(double);",
+        "using Cb = double (&)(double);",
+        "using Cb = std::function<void(int)>;",
+        "using Task = std::move_only_function<void()>;",
+        "using Cb = std::copyable_function<int(double)>;",
+        "using Cb = std::function_ref<void(std::size_t)>;",
+        "typedef std::function<bool(const std::string &)> ParseFunc;",
+        "struct S { using Get = double (S::*)() const; };",
+        "namespace pq { using Task = std::move_only_function<void()>; }",
+        "struct S { using ParseFunc = std::function<void(std::string)>; };",
+        "void f() { using Cb = std::function<void()>; }",
         "template <typename T> using Vec = std::vector<T>;",
         "template <typename T> using Count = std::size_t;",
         "template <typename T> struct S { using V = T; };",
@@ -119,7 +133,7 @@ def test_flagged(tmp_path: Path, code: str) -> None:
     ],
 )
 def test_allowed(tmp_path: Path, code: str) -> None:
-    """Project types, templates, alias templates and macros are not flagged.
+    """Project types, callables, templates and macros are not flagged.
 
     Parameters
     ----------
@@ -144,6 +158,7 @@ def test_real_standard_headers(tmp_path: Path) -> None:
     code = (
         "#include <cstddef>\n"
         "#include <cstdint>\n"
+        "#include <functional>\n"
         "#include <string>\n"
         "#include <vector>\n"
         "struct Atom {};\n"
@@ -154,6 +169,7 @@ def test_real_standard_headers(tmp_path: Path) -> None:
         "using E = std::string;\n"
         "using F = std::vector<Atom>;\n"
         "template <typename T> struct S { using G = std::vector<T>; };\n"
+        "using H = std::function<void(int)>;\n"
     )
     source = tmp_path / "real.cpp"
     source.write_text(code)
