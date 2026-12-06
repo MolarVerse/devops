@@ -302,6 +302,33 @@ def _fatal_parse_diagnostic(
     )
 
 
+def _walk_file_preorder(
+    root: clang.Cursor, filter_name: str
+) -> typing.Iterator[clang.Cursor]:
+    """Yield, in preorder, every cursor located in the file `filter_name`.
+
+    Equivalent to filtering ``root.walk_preorder()`` by file, but much
+    faster: a translation unit pulls in tens of thousands of nodes from
+    standard/third-party headers, and every Python-side cursor visit is
+    expensive. Top-level declarations located in another file are pruned
+    together with their whole subtree instead of being walked and discarded.
+    Nodes below a top-level declaration are still filtered individually, as
+    a macro expansion or an ``#include`` in the middle of a declaration can
+    interleave nodes of other files.
+    """
+    for top in root.get_children():
+        loc_file = top.location.file
+        if loc_file is None or loc_file.name != filter_name:
+            continue
+        yield top
+        for cursor in top.walk_preorder():
+            if cursor == top:
+                continue
+            loc_file = cursor.location.file
+            if loc_file is not None and loc_file.name == filter_name:
+                yield cursor
+
+
 def run_ast_checks(
     path: Path,
     content: str,
@@ -409,10 +436,7 @@ def run_ast_checks(
     if fatal_diagnostic is not None:
         diagnostics.append(fatal_diagnostic)
 
-    for cursor in translation_unit.cursor.walk_preorder():
-        loc = cursor.location
-        if not loc.file or loc.file.name != filter_name:
-            continue
+    for cursor in _walk_file_preorder(translation_unit.cursor, filter_name):
         for check in checks:
             diagnostics.extend(check.visit(cursor, filename))
 
