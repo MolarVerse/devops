@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 ## Next Release
 
 <!-- insertion marker -->
+## [1.5.0](https://github.com/MolarVerse/devops/releases/tag/1.5.0) - 2026-12-06
+
+### Features
+
+- Add `--version` flag to `cpp_checks` that prints the devops version and exits.
+- Add per-spelling `allow` snippets to `[cpp.forbidden_spellings]` so a spelling is tolerated inside specific text (e.g. `allow = [".filename()"]` for `std::filesystem::path::filename()`)
+- Add `virtualFunctionOrder` AST check enforcing pure virtual, then virtual, then normal member function order per access level.
+
 ## [1.4.0](https://github.com/MolarVerse/devops/releases/tag/1.4.0) - 2026-11-29
 
 ### Features

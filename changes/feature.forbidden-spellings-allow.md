@@ -1,1 +1,0 @@
-- Add per-spelling `allow` snippets to `[cpp.forbidden_spellings]` so a spelling is tolerated inside specific text (e.g. `allow = [".filename()"]` for `std::filesystem::path::filename()`)
