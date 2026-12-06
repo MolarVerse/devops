@@ -53,12 +53,26 @@ class CheckForbiddenSpellings(Rule):
             description="Do not use forbidden spellings.",
         )
 
+    def _is_allowed(self, line: str, match: re.Match[str]) -> bool:
+        """Return whether ``match`` lies inside an allowed snippet of its spelling."""
+        for snippet in self.spellings[match.group(0)].allow:
+            start = line.find(snippet)
+            while start != -1:
+                if start <= match.start() and match.end() <= start + len(snippet):
+                    return True
+                start = line.find(snippet, start + 1)
+        return False
+
     def _check_file(self, file_rule_input: FileRuleInput) -> ResultType:
         """Report every forbidden spelling with its ``file:line`` location."""
         location = file_rule_input.path or "<unknown>"
         errors = []
         for line_no, line in enumerate(file_rule_input.file_content.splitlines(), 1):
-            found = dict.fromkeys(m.group(0) for m in self._pattern.finditer(line))
+            found = dict.fromkeys(
+                m.group(0)
+                for m in self._pattern.finditer(line)
+                if not self._is_allowed(line, m)
+            )
             if not found:
                 continue
             hints = ", ".join(
