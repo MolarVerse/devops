@@ -141,3 +141,59 @@ class TestForbiddenSpellingsConfig:
         )
         assert not any(isinstance(r, CheckForbiddenSpellings) for r in none)
         assert any(isinstance(r, CheckForbiddenSpellings) for r in some)
+
+
+class TestForbiddenSpellingAllow:
+    """Tests for the per-spelling ``allow`` snippets."""
+
+    def setup_method(self) -> None:
+        """Create the rule under test."""
+        self.rule = CheckForbiddenSpellings(
+            {
+                "filename": ForbiddenSpelling(
+                    "fileName", within_words=True, allow=(".filename()",)
+                )
+            }
+        )
+
+    def _apply(self, content: str) -> object:
+        return self.rule.apply(FileRuleInput(content, Path("file.cpp")))
+
+    def test_allowed_snippet_is_not_reported(self) -> None:
+        """A match inside an allowed snippet passes."""
+        result = self._apply("auto n = std::filesystem::path(s).filename();\n")
+        assert result.value == ResultTypeEnum.Ok
+
+    def test_other_occurrence_on_same_line_is_reported(self) -> None:
+        """Only matches inside the snippet are exempt."""
+        result = self._apply("auto filename = p.filename();\n")
+        assert result.value == ResultTypeEnum.Error
+
+    def test_parse_allow(self) -> None:
+        """``allow`` is parsed from TOML into a tuple."""
+        cfg = parse_cpp_config(
+            {
+                "cpp": {
+                    "forbidden_spellings": {
+                        "filename": {
+                            "replacement": "fileName",
+                            "allow": [".filename()"],
+                        }
+                    }
+                }
+            }
+        )
+        assert cfg.forbidden_spellings["filename"].allow == (".filename()",)
+
+    def test_parse_allow_invalid(self) -> None:
+        """A non-list ``allow`` is rejected."""
+        with pytest.raises(ConfigError):
+            parse_cpp_config(
+                {
+                    "cpp": {
+                        "forbidden_spellings": {
+                            "x": {"replacement": "y", "allow": ".x()"}
+                        }
+                    }
+                }
+            )

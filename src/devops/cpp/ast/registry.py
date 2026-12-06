@@ -26,6 +26,9 @@ from devops.cpp.ast.checks.enforce_param_name_for_type import EnforceParamNameFo
 from devops.cpp.ast.checks.enforce_pass_by_type import EnforcePassByType
 from devops.cpp.ast.checks.enforce_system_header_libs import EnforceSystemHeaderLibs
 from devops.cpp.ast.checks.enforce_typename_over_class import EnforceTypenameOverClass
+from devops.cpp.ast.checks.enforce_virtual_function_order import (
+    EnforceVirtualFunctionOrder,
+)
 from devops.cpp.ast.checks.include_iwyu_pragma_only import IncludeIwyuPragmaOnly
 from devops.cpp.ast.checks.macro_replacement import MacroReplacement
 from devops.cpp.ast.checks.max_anonymous_namespace_size import (
@@ -69,6 +72,7 @@ ALL_CHECKS: list[Check] = [
     EnforcePassByType(),
     EnforceSystemHeaderLibs(),
     EnforceTypenameOverClass(),
+    EnforceVirtualFunctionOrder(),
     IncludeIwyuPragmaOnly(),
     MacroReplacement(),
     MaxAnonymousNamespaceSize(),

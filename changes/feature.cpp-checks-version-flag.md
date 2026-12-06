@@ -1,0 +1,1 @@
+- Add `--version` flag to `cpp_checks` that prints the devops version and exits.

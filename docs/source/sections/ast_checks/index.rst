@@ -78,6 +78,10 @@ Available checks
        precede it (public/protected/private members, then
        public/protected/private member functions).
      - Optional (``excluded_macros``)
+   * - :doc:`virtualFunctionOrder <enforce_virtual_function_order>`
+     - A member function declared before a category that must precede it
+       (pure virtual, then virtual, then normal functions per access level).
+     - None
    * - :doc:`paramNameForType <param_name_for_type>`
      - A parameter of a configured type not using its canonical name.
      - Required (``type_to_name``)
@@ -180,6 +184,7 @@ Available checks
    enforce_member_function_leading_underscore
    enforce_no_public_leading_underscore
    enforce_class_member_order
+   enforce_virtual_function_order
    param_name_for_type
    macro_replacement
    no_global_using
