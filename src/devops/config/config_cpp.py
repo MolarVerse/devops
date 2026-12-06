@@ -18,6 +18,11 @@ class ForbiddenSpelling:
     # (e.g. "colour" in "colourful"); otherwise whole words only.
     within_words: bool = False
 
+    # Literal snippets (e.g. ".filename()") in which the spelling is tolerated:
+    # a match lying inside an occurrence of one of them on the same line is
+    # not reported. Useful for third-party APIs that cannot be renamed.
+    allow: tuple[str, ...] = ()
+
 
 @dataclass
 class CppConfig:
@@ -232,6 +237,9 @@ class CppConfig:
             '#colour = "color"\n'
             "# Also flag inside longer words (e.g. colourful):\n"
             '#colour = { replacement = "color", within_words = true }\n'
+            "# Tolerate it inside specific snippets (e.g. an API you cannot rename):\n"
+            '#filename = { replacement = "fileName", within_words = true, '
+            'allow = [".filename()"] }\n'
         )
 
         isf = (
@@ -252,7 +260,7 @@ def _parse_forbidden_spellings(table: dict) -> dict[str, ForbiddenSpelling]:
     """Parse and validate ``[cpp.forbidden_spellings]``.
 
     Each value is either a replacement string (whole-word matching) or an
-    inline table ``{ replacement = "...", within_words = true }``.
+    inline table ``{ replacement = "...", within_words = true, allow = [".x()"] }``.
 
     Raises
     ------
@@ -280,19 +288,28 @@ def _parse_forbidden_spellings(table: dict) -> dict[str, ForbiddenSpelling]:
                     "move [cpp.forbidden_spellings] below all other [cpp] options."
                 )
             raise ConfigError(msg)
-        unknown = sorted(set(value) - {"replacement", "within_words"})
+        unknown = sorted(set(value) - {"replacement", "within_words", "allow"})
         replacement = value.get("replacement")
         within_words = value.get("within_words", False)
+        allow = value.get("allow", [])
         if unknown or not isinstance(replacement, str):
             msg = (
                 f"forbidden_spellings: '{word}' needs a string 'replacement' "
-                f"and optionally 'within_words' (unknown keys: {unknown})."
+                f"and optionally 'within_words' and 'allow' (unknown keys: {unknown})."
             )
             raise ConfigError(msg)
         if not isinstance(within_words, bool):
             msg = f"forbidden_spellings: 'within_words' of '{word}' must be a bool."
             raise ConfigError(msg)
-        result[word] = ForbiddenSpelling(replacement, within_words)
+        if not isinstance(allow, list) or not all(
+            isinstance(a, str) and a for a in allow
+        ):
+            msg = (
+                f"forbidden_spellings: 'allow' of '{word}' must be a list of "
+                "non-empty strings."
+            )
+            raise ConfigError(msg)
+        result[word] = ForbiddenSpelling(replacement, within_words, tuple(allow))
     return result
 
 
