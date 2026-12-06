@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 ## Next Release
 
 <!-- insertion marker -->
+## [1.5.1](https://github.com/MolarVerse/devops/releases/tag/1.5.1) - 2026-12-06
+
+### Performance
+
+- Speed up AST checks by pruning top-level declarations from included headers instead of walking and discarding every node
+
 ## [1.5.0](https://github.com/MolarVerse/devops/releases/tag/1.5.0) - 2026-12-06
 
 ### Features

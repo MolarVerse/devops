@@ -1,1 +1,0 @@
-- Speed up AST checks by pruning top-level declarations from included headers instead of walking and discarding every node
