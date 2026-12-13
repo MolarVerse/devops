@@ -32,7 +32,7 @@ Never counted as getters:
   ``calculate``, ``calc``, ``compute``, ``check``, ``clone``, ``copy``,
   ``create``, ``make``, ``build``, ``find``, ``count``, ``flatten``,
   ``sort``, ``determine``, ``convert``, ``to``, ``as``, ``print``,
-  ``format``, ``validate`` or ``evaluate``, or with one of the configured
+  ``format``, ``describe``, ``validate`` or ``evaluate``, or with one of the configured
   ``exempt_prefixes``, followed by an upper-case letter or the end of the
   name (``calculateMass`` and ``clone`` are exempt, ``calculator`` is not),
 - ``get``, ``size``, ``empty``, ``begin``/``end`` and their
