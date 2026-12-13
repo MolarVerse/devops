@@ -20,7 +20,8 @@ Exempt, and therefore in neither group, are
   ``supports``, ``any``, ``all``, ``calculate``, ``calc``, ``compute``,
   ``check``, ``clone``, ``copy``, ``create``, ``make``, ``build``,
   ``find``, ``count``, ``flatten``, ``sort``, ``determine``, ``convert``,
-  ``to``, ``as``, ``print``, ``format``, ``validate``, ``evaluate``) or a
+  ``to``, ``as``, ``print``, ``format``, ``describe``, ``validate``,
+  ``evaluate``) or a
   configured ``exempt_prefixes`` entry, followed by an upper-case letter
   or the end of the name,
 - ``size``, ``empty``, ``begin``/``end`` and their ``c``/``r``/``cr``
@@ -93,6 +94,7 @@ _DEFAULT_EXEMPT_PREFIXES = (
     "as",
     "print",
     "format",
+    "describe",
     "validate",
     "evaluate",
 )
