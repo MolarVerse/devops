@@ -110,6 +110,7 @@ def test_flagged(tmp_path: Path, code: str) -> None:
             "struct D : Base { int getA() const; int b() const override; };"
         ),
         "struct S { int getA() const; template <typename T> T as() const; };",
+        "struct S { virtual int getA() const = 0; virtual int describe() const = 0; };",
         # `getter` and `issue` are not the `get`/`is` prefix.
         "struct S { int getter() const; int issue() const; };",
         # Nested classes are separate.
