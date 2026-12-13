@@ -1,1 +1,0 @@
-- `consistentGetterPrefix` no longer counts `describe`/`describeX` methods as getters, since they are verbs like `print` and `format`

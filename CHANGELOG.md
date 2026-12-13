@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 ## Next Release
 
 <!-- insertion marker -->
+## [1.5.2](https://github.com/MolarVerse/devops/releases/tag/1.5.2) - 2026-12-13
+
+### Bug Fixes
+
+- `consistentGetterPrefix` no longer counts `describe`/`describeX` methods as getters, since they are verbs like `print` and `format`
+
 ## [1.5.1](https://github.com/MolarVerse/devops/releases/tag/1.5.1) - 2026-12-06
 
 ### Performance
