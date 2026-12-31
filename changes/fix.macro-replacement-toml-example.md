@@ -1,0 +1,1 @@
+- Fix the `macroReplacement` configuration example, which split an inline table over two lines and was rejected by Python's TOML parser when copied into `devops.toml`; it now uses a sub-table (Fixes #261)

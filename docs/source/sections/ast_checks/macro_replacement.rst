@@ -47,9 +47,9 @@ Configuration
 
 .. code-block:: toml
 
-   [cpp.ast_check_config.macroReplacement]
-   macro_to_replacement = { EXPECT_THROW = "EXPECT_THROW_MSG",
-                            ASSERT_THROW = "ASSERT_THROW_MSG" }
+   [cpp.ast_check_config.macroReplacement.macro_to_replacement]
+   EXPECT_THROW = "EXPECT_THROW_MSG"
+   ASSERT_THROW = "ASSERT_THROW_MSG"
 
 Disabling
 ----------
