@@ -1,0 +1,1 @@
+- Add `noThrowInConstructor` AST check flagging every `throw` expression (including a bare rethrow `throw;`) written inside a constructor's initializer list, body or function-try-block handlers; lambdas and local classes inside the constructor are skipped, and calls that may throw are not traced into
