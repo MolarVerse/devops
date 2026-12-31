@@ -21,9 +21,9 @@ Ships with a built-in default mapping and requires no configuration to use::
 
 Replace or extend it via::
 
-    [cpp.ast_check_config.macroReplacement]
-    macro_to_replacement = { EXPECT_THROW = "EXPECT_THROW_MSG",
-                             ASSERT_THROW = "ASSERT_THROW_MSG" }
+    [cpp.ast_check_config.macroReplacement.macro_to_replacement]
+    EXPECT_THROW = "EXPECT_THROW_MSG"
+    ASSERT_THROW = "ASSERT_THROW_MSG"
 
 To disable this check for a project set::
 
