@@ -1,0 +1,1 @@
+- Add a `Check Linked Issue` workflow that fails pull requests to `main`/`dev` without a linked issue (Development sidebar, or `Closes`/`Fixes`/`Resolves #123` in the description); skippable with the `skip-issue` label, and skipped for release (`dev` -> `main`) and `hotfix/*` pull requests
