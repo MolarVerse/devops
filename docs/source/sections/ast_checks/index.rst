@@ -97,6 +97,10 @@ Available checks
    * - :doc:`noThrowParen <no_throw_paren>`
      - ``throw(...)`` wrapping the whole thrown expression.
      - None
+   * - :doc:`noThrowInConstructor <no_throw_in_constructor>`
+     - A ``throw`` expression (including ``throw;``) written inside a
+       constructor's initializer list or body.
+     - None
    * - :doc:`noDeleteInGtestTeardown <no_delete_in_gtest_teardown>`
      - ``delete``/``delete[]`` inside a GTest ``TearDown``/``TearDownTestSuite``/
        ``TearDownTestCase`` function.
@@ -190,6 +194,7 @@ Available checks
    no_global_using
    no_global_using_enum
    no_throw_paren
+   no_throw_in_constructor
    no_delete_in_gtest_teardown
    no_new_in_gtest_setup
    no_clang_format_toggle
