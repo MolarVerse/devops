@@ -10,6 +10,10 @@ All notable changes to this project will be documented in this file.
 
 - Fill in the user guide with an "Overview" page (feature areas and full CLI command reference) and a "Configuration File" page documenting every `devops.toml`/`.devops.toml` section and key, discovery rules, and the changelog insertion-marker format
 
+#### CI
+
+- Add a `Check Linked Issue` workflow that fails PRs to `main`/`dev` without a linked issue (via the Development sidebar or `Closes/Fixes/Resolves #123` in the description); skippable with the `skip-issue` label, and skipped for release (`dev` -> `main`) and `hotfix/*` PRs
+
 <!-- insertion marker -->
 ## [0.1.4](https://github.com/repo/owner/releases/tag/0.1.4) - 2026-09-13
 
